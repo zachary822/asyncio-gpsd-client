@@ -39,7 +39,7 @@ class Device(BaseModel):
     class_: Literal["DEVICE"] = Field(alias="class")
     path: str
     driver: str
-    subtype: str
+    subtype: Optional[str] = None
     activated: datetime
     flags: int
     native: int
@@ -47,7 +47,7 @@ class Device(BaseModel):
     parity: str
     stopbits: int
     cycle: float
-    mincycle: float
+    mincycle: Optional[float] = None
 
 
 class Devices(BaseModel):
